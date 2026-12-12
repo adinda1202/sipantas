@@ -3,7 +3,7 @@ import { getAllKomoditas } from "../services/komoditasService.js";
 import { getAllHarga, enrichHargaList } from "../services/hargaService.js";
 import { getDashboardStatistik, getDashboardRingkasanHarga } from "../services/monitoringService.js";
 import { buildLineConfig, createChart, destroyChart } from "../services/chartService.js";
-import { pageHeader, card, stat, table, rupiah, dateText, badge, esc } from "./_shared.js";
+import { pageHeader, card, stat, table, rupiah, dateText, badge, esc } from "./shared.js";
 
 let rootNode = null;
 function render(root) {
