@@ -5,7 +5,7 @@ import { getAllSatuan } from "../services/satuanService.js";
 import { downloadReport, EXPORT_FORMATS } from "../services/exportService.js";
 import { createPdfReport } from "../services/pdfService.js";
 import { buildLineConfig, createChart, destroyChart } from "../services/chartService.js";
-import { pageHeader, card, table, textField, selectField, formValues, notify, rupiah, dateText, esc } from "./_shared.js";
+import { pageHeader, card, table, textField, selectField, formValues, notify, rupiah, dateText, esc } from "./shared.js";
 let rootNode=null,reportData=null;
 function isGraph(){return window.location.hash.includes("laporan/grafik");}
 function makeReport(){const form=rootNode.querySelector('[data-form="report"]');const v=form?formValues(form):{};const rows=getRiwayatHarga({pasarId:v.pasarId||"",komoditasId:v.komoditasId||"",tanggalStart:v.tanggalStart||"",tanggalEnd:v.tanggalEnd||""});const columns=[{key:"tanggal",header:"Tanggal"},{key:"pasarNama",header:"Pasar"},{key:"kecamatan",header:"Kecamatan"},{key:"komoditasNama",header:"Komoditas"},{key:"harga",header:"Harga"},{key:"satuanSimbol",header:"Satuan"},{key:"catatan",header:"Catatan"}];reportData={type:"laporan-periode",judul:"Rekapitulasi Harga Pangan",columns,rows,periode:{tanggalStart:v.tanggalStart||"",tanggalEnd:v.tanggalEnd||""},meta:{dibuatOleh:"Admin SIPANTAS",dibuatPada:new Date().toISOString()}};return reportData;}
