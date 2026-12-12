@@ -23,6 +23,8 @@ function submit(e) {
 
   const r = editingId ? updateHarga(editingId, v) : createHarga(v);
 
+  console.log("DETAIL ERROR:", r.errors);
+  console.log("ERROR UTAMA:", r.error);
   console.log("3. HASIL SERVICE:", r);
 
   if (r.ok) {
