@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SIPANTAS — Sistem Informasi Pemantauan Harga Pangan Strategis. Prototipe aplikasi pemantauan harga komoditas pangan berdasarkan lokasi pasar dan periode pencatatan.">
+  <meta name="theme-color" content="#B91C1C">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="SIPANTAS — Sistem Informasi Pemantauan Harga Pangan Strategis">
+  <meta property="og:description" content="Prototipe pemantauan harga komoditas pangan strategis berbasis penyimpanan lokal.">
+  <meta property="og:type" content="website">
+  <title>SIPANTAS — Sistem Informasi Pemantauan Harga Pangan Strategis</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/logo.png">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <noscript>
+    <style>#boot-screen, #login-view, #app-shell { display: none !important; }</style>
+  </noscript>
+</head>
+<body>
+  <noscript>
+    <div class="login-page">
+      <div class="login-shell">
+        <div class="login-card">
+          <div class="login-brand">SIPANTAS</div>
+          <div class="alert alert--warning">
+            <p class="alert-message">Aplikasi ini membutuhkan JavaScript. Aktifkan JavaScript di browser Anda untuk menggunakan SIPANTAS.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </noscript>
+
+  <div id="boot-screen" class="login-page">
+    <div class="login-shell">
+      <div class="login-card">
+        <div class="login-brand">SIPANTAS</div>
+        <div class="loading-inline">
+          <span class="spinner spinner--sm" aria-hidden="true"></span>
+          <span>Memuat aplikasi…</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="login-view" class="login-page hidden" aria-labelledby="login-title">
+    <div class="login-shell">
+      <form id="login-form" class="login-card" novalidate>
+        <div class="login-brand">SIPANTAS</div>
+        <div>
+          <h1 id="login-title" class="login-title">Masuk ke Aplikasi</h1>
+          <p class="form-hint text-center">Sistem Informasi Pemantauan Harga Pangan Strategis</p>
+        </div>
+        <div id="login-error" class="login-error hidden" role="alert" aria-live="polite"></div>
+        <div class="login-form">
+          <div class="form-group">
+            <label for="login-username" class="form-label">Username</label>
+            <input id="login-username" class="input" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password" class="form-label">Password</label>
+            <input id="login-password" class="input" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button id="login-submit" class="btn btn--primary btn--lg btn--block" type="submit">Masuk</button>
+        </div>
+        <p class="login-footer">Akun demo: <code>admin</code> / <code>admin123</code></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="app-sidebar" class="app-sidebar">
+      <a class="app-sidebar__brand" href="#/dashboard">
+        <img src="assets/images/logo.png" alt="" width="32" height="32" decoding="async">
+        <span>SIPANTAS</span>
+      </a>
+      <nav id="sidebar-nav" class="app-sidebar__nav" aria-label="Navigasi utama"></nav>
+      <div id="sidebar-footer" class="app-sidebar__footer"></div>
+    </aside>
+    <div class="app-main">
+      <header class="app-header">
+        <div class="app-header__left">
+          <button id="sidebar-toggle" class="app-header__toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="app-sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div>
+            <h1 id="header-title" class="app-header__title">Dashboard</h1>
+            <p id="header-subtitle" class="app-header__subtitle"></p>
+          </div>
+        </div>
+        <div class="app-header__right">
+          <div id="header-meta" class="app-header__meta"></div>
+          <div id="header-avatar" class="avatar" aria-hidden="true">A</div>
+        </div>
+      </header>
+      <main id="app-content" class="app-content">
+        <div id="page-root"></div>
+      </main>
+      <footer class="app-footer">
+        <p>SIPANTAS v1.0.0 &middot; Data simulasi lokal &middot; &copy; 2026 Dinas Ketahanan Pangan</p>
+      </footer>
+    </div>
+  </div>
+
+  <div id="sidebar-backdrop" class="app-shell__backdrop" aria-hidden="true"></div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true" role="presentation">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Tutup dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/chart.umd.min.js" defer></script>
+  <script src="assets/vendor/xlsx.full.min.js" defer></script>
+  <script src="assets/vendor/jspdf.umd.min.js" defer></script>
+  <script src="assets/vendor/jspdf.plugin.autotable.min.js" defer></script>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
