@@ -204,7 +204,7 @@ export async function bootstrap() {
 
     try {
       authResult = await initAuth({
-        autoRestore: true,
+        autoRestore: false,
         onLoginSuccess: handleLoginSuccess,
         onLogout: handleLogout,
       });
